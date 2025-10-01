@@ -1,0 +1,7 @@
+body{ font-family: Arial, sans-serif; margin:20px; }
+.container{ max-width:900px; margin:0 auto; }
+.nav{ margin-bottom:15px; }
+.card{ border:1px solid #ddd; padding:15px; border-radius:6px; margin-bottom:12px; }
+.button{ padding:8px 12px; background:#2b7ad9; color:#fff; text-decoration:none; border-radius:4px; }
+.small{ font-size:0.9em; color:#666; }
+input, textarea, select { width:100%; padding:8px; margin:6px 0 12px; }
