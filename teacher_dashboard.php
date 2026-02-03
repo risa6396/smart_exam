@@ -19,30 +19,74 @@ $questions=$questions->fetchAll();
 <!doctype html>
 <html><head><title>Teacher Dashboard</title><link rel="stylesheet" href="style.css"></head><body>
 <div class="container">
+
+  <!-- NAV -->
   <div class="nav">
-    Welcome <?=htmlspecialchars($u['name'])?> | <a href="create_question.php" class="button">Add Question</a>
-    <a href="create_exam.php" class="button">Create Exam</a>
-    <a href="logout.php" class="button">Logout</a>
+    <div>
+      <strong>Welcome, <?=htmlspecialchars($u['name'])?></strong>
+      <div class="small">Teacher Dashboard</div>
+    </div>
+
+    <div>
+      <a href="create_question.php" class="button">➕ Question</a>
+      <a href="create_exam.php" class="button">📝 Exam</a>
+      <button id="themeToggle" class="button">🌙</button>
+      <a href="logout.php" class="button">Logout</a>
+    </div>
   </div>
 
-  <h4>Your Questions</h4>
-  <?php if(!$questions) echo "<div class='card'>No questions yet.</div>"; ?>
+  <!-- QUESTIONS -->
+  <h3>Your Question Bank</h3>
+  <div class="small mb">Questions you’ve created for exams.</div>
+
+  <?php if(!$questions): ?>
+    <div class="card text-center">
+      <strong>No questions yet</strong>
+      <div class="small">Start by adding your first question.</div>
+    </div>
+  <?php endif; ?>
+
   <?php foreach($questions as $q): ?>
     <div class="card">
       <strong><?=htmlspecialchars($q['question'])?></strong>
-      <div class="small">Type: <?=$q['qtype']?> | Category: <?=$q['category']?> | Difficulty: <?=$q['difficulty']?></div>
+      <div class="small">
+        🧠 <?=$q['qtype']?> &nbsp; | &nbsp;
+        📂 <?=$q['category'] ?: 'General'?> &nbsp; | &nbsp;
+        ⚡ <?=$q['difficulty']?>
+      </div>
     </div>
   <?php endforeach; ?>
 
-  <h4>Your Exams</h4>
-  <?php if(!$exams) echo "<div class='card'>No exams yet.</div>"; ?>
+  <!-- EXAMS -->
+  <h3 class="mt">Your Exams</h3>
+  <div class="small mb">Manage exams and view student attempts.</div>
+
+  <?php if(!$exams): ?>
+    <div class="card text-center">
+      <strong>No exams created</strong>
+      <div class="small">Create an exam to get started.</div>
+    </div>
+  <?php endif; ?>
+
   <?php foreach($exams as $e): ?>
     <div class="card">
-      <strong><?=htmlspecialchars($e['title'])?></strong>
-      <div class="small">Questions: <?=$e['qcount']?> | Duration: <?=$e['duration_minutes']?> min | Scheduled: <?=$e['scheduled_at']?></div>
-      <a class="button" href="list_exams.php?exam_id=<?=$e['id']?>">Manage</a>
+      <h4><?=htmlspecialchars($e['title'])?></h4>
+      <div class="small">
+        ❓ <?=$e['qcount']?> Questions &nbsp; | &nbsp;
+        ⏱ <?=$e['duration_minutes']?> min &nbsp; | &nbsp;
+        📅 <?= $e['scheduled_at'] ?: 'Not scheduled' ?>
+        <a class="button" href="exam_analytics.php?exam_id=<?=$e['id']?>">📊 Analytics</a>
+
+      </div>
+
+      <div class="mt">
+        <a class="button" href="list_exams.php?exam_id=<?=$e['id']?>">Manage Exam</a>
+      </div>
     </div>
   <?php endforeach; ?>
 
 </div>
+
+<script src="app.js"></script>
+
 </body></html>

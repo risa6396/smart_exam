@@ -20,8 +20,15 @@ $err=''; if($_SERVER['REQUEST_METHOD']==='POST'){
         // optional manual assignment of questions
         $selected = $_POST['selected_questions'] ?? [];
         if(!empty($selected)){
-            $ins = $pdo->prepare("INSERT INTO exam_questions (exam_id,question_id) VALUES (?,?)");
-            foreach($selected as $qid) $ins->execute([$exid,(int)$qid]);
+            $ins = $pdo->prepare("
+  INSERT INTO exam_questions (exam_id, question_id, marks)
+  SELECT ?, id, marks FROM questions WHERE id = ?
+");
+
+foreach ($selected as $qid) {
+  $ins->execute([$exid, (int)$qid]);
+}
+
         }
         $pdo->commit();
         flash('Exam created'); header('Location: teacher_dashboard.php'); exit;
