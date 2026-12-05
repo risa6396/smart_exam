@@ -1,7 +1,179 @@
-body{ font-family: Arial, sans-serif; margin:20px; }
-.container{ max-width:900px; margin:0 auto; }
-.nav{ margin-bottom:15px; }
-.card{ border:1px solid #ddd; padding:15px; border-radius:6px; margin-bottom:12px; }
-.button{ padding:8px 12px; background:#2b7ad9; color:#fff; text-decoration:none; border-radius:4px; }
-.small{ font-size:0.9em; color:#666; }
-input, textarea, select { width:100%; padding:8px; margin:6px 0 12px; }
+/* =========================
+   GLOBAL
+========================= */
+* {
+  box-sizing: border-box;
+}
+
+
+:root{
+  --bg: linear-gradient(135deg, #e3f2fd, #f8fbff);
+  --card-bg: #ffffff;
+  --text: #222;
+  --muted: #666;
+  --primary: #2b7ad9;
+}
+
+body{
+  font-family: Arial, sans-serif;
+  margin:0px;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.4s ease, color 0.3s ease;
+}
+
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  padding: 14px 18px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  margin-bottom: 25px;
+  transition: background 0.3s ease,color 0.3s ease;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card{
+  background: var(--card-bg);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:12px;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.08);
+}
+
+.card.small {
+  padding: 12px 16px;
+  font-size: 0.9em;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.button {
+  display: inline-block;
+  padding: 10px 16px;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.button:hover {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+/* =========================
+   TEXT
+========================= */
+h3, h4 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.small {
+  font-size: 0.85em;
+  color:  var(--muted);
+}
+
+/* =========================
+   FORMS
+========================= */
+label {
+  font-weight: 500;
+  font-size: 0.9em;
+  margin-top: 10px;
+  display: block;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  color: var(--text);
+  padding: 10px 12px;
+  margin-top: 6px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: var(--card-bg);
+  font-size: 0.95em;
+  transition: border 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+
+/* =========================
+   UTILITIES
+========================= */
+.text-center { text-align: center; }
+.mt { margin-top: 20px; }
+.mb { margin-bottom: 20px; }
+
+/* =========================
+   STATUS COLORS
+========================= */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75em;
+  font-weight: 600;
+}
+
+.badge.success { background: #dcfce7; color: #166534; }
+.badge.warning { background: #fef3c7; color: #92400e; }
+.badge.danger  { background: #fee2e2; color: #991b1b; }
+
+
+
+.toggle{
+  background: none;
+  border: none;
+  font-size: 40px;
+  cursor: pointer;
+  margin-left: 20px;
+}
+
+
+body.dark{
+  --bg: linear-gradient(135deg, #0f2027, #203a43);
+  --card-bg: #1e2a32;
+  --text: #eaeaea;
+  --muted: #aaa;
+  --primary: #4da3ff;
+}
