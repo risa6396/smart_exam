@@ -1,6 +1,6 @@
 <?php
-require_once 'db.php';
-require_once 'helpers.php';
+require_once __DIR__ . '/../app/db.php';
+require_once __DIR__ . '/../app/helpers.php';
 $err='';
 if($_SERVER['REQUEST_METHOD']==='POST'){
     $name=trim($_POST['name']);
@@ -24,7 +24,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 }
 ?>
 <!doctype html>
-<html><head><title>Register</title><link rel="stylesheet" href="style.css"></head><body>
+<html><head><title>Register</title><link rel="stylesheet" href="assets/css/style.css"></head><body>
 <div class="container">
   <h3>Register</h3>
   <?php if($err) echo "<div class='card'>$err</div>"; ?>

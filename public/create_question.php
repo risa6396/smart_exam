@@ -1,5 +1,5 @@
 <?php
-require_once 'helpers.php';
+require_once __DIR__ . '/../app/helpers.php';
 require_login();
 $u=current_user(); if($u['role']!=='teacher') { header('Location:index.php'); exit; }
 $err=''; if($_SERVER['REQUEST_METHOD']==='POST'){
@@ -23,7 +23,7 @@ $err=''; if($_SERVER['REQUEST_METHOD']==='POST'){
 }
 ?>
 <!doctype html>
-<html><head><title>Add Question</title><link rel="stylesheet" href="style.css"></head><body>
+<html><head><title>Add Question</title><link rel="stylesheet" href="assets/css/style.css"></head><body>
 <div class="container">
   <a href="teacher_dashboard.php" class="button">Back</a>
   <h3>Add Question</h3>

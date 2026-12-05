@@ -1,5 +1,5 @@
 <?php
-require_once 'helpers.php';
+require_once __DIR__ . '/../app/helpers.php';
 require_login();
 $u=current_user(); if($u['role']!=='student'){ header('Location:index.php'); exit; }
 $pdo=db_connect();
@@ -8,7 +8,7 @@ $stmt = $pdo->query("SELECT e.*, u.name as teacher FROM exams e JOIN users u ON 
 $exams = $stmt->fetchAll();
 ?>
 <!doctype html>
-<html><head><title>Student Dashboard</title><link rel="stylesheet" href="style.css"></head><body>
+<html><head><title>Student Dashboard</title><link rel="stylesheet" href="assets/css/style.css"></head><body>
 <div class="container">
   <div class="nav">
     Welcome <?=htmlspecialchars($u['name'])?> | <a class="button" href="logout.php">Logout</a>

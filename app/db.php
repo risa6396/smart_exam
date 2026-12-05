@@ -1,5 +1,5 @@
 <?php
-require_once 'config.php';
+require_once __DIR__ . '/config.php';
 
 function db_connect(){
     static $pdo = null;
@@ -11,7 +11,8 @@ function db_connect(){
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
             ]);
         } catch (PDOException $e) {
-            die("DB Connection failed: " . $e->getMessage());
+            http_response_code(500);
+            exit('Database connection failed. Check the application configuration.');
         }
     }
     return $pdo;

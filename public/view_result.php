@@ -1,5 +1,5 @@
 <?php
-require_once 'helpers.php';
+require_once __DIR__ . '/../app/helpers.php';
 require_login();
 $u=current_user();
 $attempt_id = intval($_GET['attempt_id'] ?? 0);
@@ -12,7 +12,7 @@ $s = $pdo->prepare("SELECT ans.*, q.question, q.qtype, q.option_a, q.option_b, q
 $s->execute([$attempt_id]); $rows = $s->fetchAll();
 ?>
 <!doctype html>
-<html><head><title>Result</title><link rel="stylesheet" href="style.css"></head><body>
+<html><head><title>Result</title><link rel="stylesheet" href="assets/css/style.css"></head><body>
 <div class="container">
   <a href="<?php echo ($u['role']=='teacher'?'teacher_dashboard.php':'student_dashboard.php'); ?>" class="button">Back</a>
   <h3>Result: <?=htmlspecialchars($att['title'])?></h3>

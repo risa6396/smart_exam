@@ -1,5 +1,5 @@
 <?php
-require_once 'helpers.php';
+require_once __DIR__ . '/../app/helpers.php';
 require_login();
 $u=current_user(); if($u['role']!=='student'){ echo json_encode(['success'=>false]); exit; }
 $action = $_POST['action'] ?? '';

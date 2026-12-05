@@ -1,5 +1,5 @@
 <?php
-require_once 'helpers.php';
+require_once __DIR__ . '/../app/helpers.php';
 require_login(); $u=current_user(); if($u['role']!=='student'){ header('Location:index.php'); exit; }
 $pdo=db_connect();
 $exam_id = intval($_GET['exam_id'] ?? 0);
@@ -57,7 +57,7 @@ $startedAt = new DateTime(); // we use attempt.started_at in DB for real app; he
 $duration = (int)$exam['duration_minutes'];
 ?>
 <!doctype html>
-<html><head><title>Take Exam</title><link rel="stylesheet" href="style.css"></head><body>
+<html><head><title>Take Exam</title><link rel="stylesheet" href="assets/css/style.css"></head><body>
 <div class="container">
   <a href="student_dashboard.php" class="button">Back</a>
   <h3><?=htmlspecialchars($exam['title'])?></h3>

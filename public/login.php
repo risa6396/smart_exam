@@ -1,6 +1,6 @@
 <?php
-require_once 'db.php';
-require_once 'helpers.php';
+require_once __DIR__ . '/../app/db.php';
+require_once __DIR__ . '/../app/helpers.php';
 $err='';
 if($_SERVER['REQUEST_METHOD']==='POST'){
     $email=$_POST['email']; $pass=$_POST['password'];
@@ -16,7 +16,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 $f=flash();
 ?>
 <!doctype html>
-<html><head><title>Login</title><link rel="stylesheet" href="style.css"></head><body>
+<html><head><title>Login</title><link rel="stylesheet" href="assets/css/style.css"></head><body>
 <div class="container">
   <h3>Login</h3>
   <?php if($f) echo "<div class='card'>$f</div>"; ?>

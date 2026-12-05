@@ -1,5 +1,5 @@
 <?php
-require_once 'helpers.php';
+require_once __DIR__ . '/../app/helpers.php';
 if(is_logged_in()){
     $u=current_user();
     if($u['role']=='teacher') header('Location: teacher_dashboard.php');
@@ -10,7 +10,7 @@ if(is_logged_in()){
 ?>
 <!doctype html>
 <html>
-<head><title>Smart Exam System</title><link rel="stylesheet" href="style.css"></head>
+<head><title>Smart Exam System</title><link rel="stylesheet" href="assets/css/style.css"></head>
 <body>
 <div class="container">
   <h2>Smart Online Examination System</h2>

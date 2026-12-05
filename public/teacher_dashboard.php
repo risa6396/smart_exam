@@ -1,5 +1,5 @@
 <?php
-require_once 'helpers.php';
+require_once __DIR__ . '/../app/helpers.php';
 require_login();
 $u=current_user();
 if($u['role']!=='teacher'){ header('Location: index.php'); exit; }
@@ -17,7 +17,7 @@ $questions->execute([$tid]);
 $questions=$questions->fetchAll();
 ?>
 <!doctype html>
-<html><head><title>Teacher Dashboard</title><link rel="stylesheet" href="style.css"></head><body>
+<html><head><title>Teacher Dashboard</title><link rel="stylesheet" href="assets/css/style.css"></head><body>
 <div class="container">
   <div class="nav">
     Welcome <?=htmlspecialchars($u['name'])?> | <a href="create_question.php" class="button">Add Question</a>

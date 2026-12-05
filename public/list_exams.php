@@ -1,5 +1,5 @@
 <?php
-require_once 'helpers.php';
+require_once __DIR__ . '/../app/helpers.php';
 require_login();
 $u=current_user(); if($u['role']!=='teacher'){ header('Location:index.php'); exit; }
 $pdo=db_connect();
@@ -13,7 +13,7 @@ $at=$pdo->prepare("SELECT a.*, u.name FROM attempts a JOIN users u ON u.id=a.stu
 $at->execute([$exam_id]); $attempts = $at->fetchAll();
 ?>
 <!doctype html>
-<html><head><title>Manage Exam</title><link rel="stylesheet" href="style.css"></head><body>
+<html><head><title>Manage Exam</title><link rel="stylesheet" href="assets/css/style.css"></head><body>
 <div class="container">
   <a href="teacher_dashboard.php" class="button">Back</a>
   <h3><?=htmlspecialchars($exam['title'])?></h3>
